@@ -1,0 +1,46 @@
+{
+  "name": "@quaco/sdk",
+  "version": "0.1.0",
+  "description": "Build on Quaco: accounts, payments, QPQRC-20 tokens and payments of AI agents with ML-DSA-65 signatures. Test networks only.",
+  "license": "Apache-2.0",
+  "homepage": "https://quaco.io/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yevhenalshan/quaco-sdk.git"
+  },
+  "bugs": "https://github.com/yevhenalshan/quaco-sdk/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.1",
+    "@noble/post-quantum": "0.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "typescript": "7.1.2"
+  }
+}

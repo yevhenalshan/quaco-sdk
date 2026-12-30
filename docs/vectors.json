@@ -1,0 +1,546 @@
+{
+  "assetId": {
+    "id": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+    "issuer": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+    "sequence": "5242880"
+  },
+  "chain": "698a054ec6031822df49ae8e62781c20ca310cafd72d59b3479bd199bb26126a",
+  "description": "Test vectors for QPQRC SDKs. Keys are public test keys: never use them for real coins.",
+  "holdingId": {
+    "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+    "id": "b4d4bf0ed2fa06cbc75d3efc4179f80405f7fc02bea6010677034fa78317e44e",
+    "owner": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26"
+  },
+  "invalidBodies": [
+    {
+      "bytes": "0301f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db0600200444454d4f02c0843d00c0843d00",
+      "name": "unknown format version"
+    },
+    {
+      "bytes": "0101f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db0600200444454d4f02c0843d00c0843d00",
+      "name": "platform operation in format 1"
+    },
+    {
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db860000200444454d4f02c0843d00c0843d00",
+      "name": "number with a needless byte"
+    },
+    {
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db06002005515541434f02c0843d00c0843d00",
+      "name": "reserved symbol QUACO"
+    },
+    {
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db0600200444452d4f02c0843d00c0843d00",
+      "name": "symbol with a dash"
+    },
+    {
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db0600200444454d4f02c0843d00c0843d",
+      "name": "truncated"
+    },
+    {
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db0600200444454d4f02c0843d00c0843d0000",
+      "name": "extra byte"
+    }
+  ],
+  "keys": [
+    {
+      "address": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+      "seed": "0000000000000001000000000000000000000000000000000000000000000000"
+    },
+    {
+      "address": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26",
+      "seed": "0000000000000002000000000000000000000000000000000000000000000000"
+    },
+    {
+      "address": "tquaco18uc7rgp2nd60z802rep0uhamcdkf00kkatlaqsmsd8f2d0786t9sxed7uh",
+      "seed": "0000000000000003000000000000000000000000000000000000000000000000"
+    },
+    {
+      "address": "tquaco13zz9kev8wn5cmqt28jd2g06paz6x20dj32v2s235v2ch4ucpc87syg6c3p",
+      "seed": "0000000000000004000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "mandateId": {
+    "id": "e299273edc6f296848f14c6bf8fff6f2c34ac5bcbe7494d64b66d268e1c38284",
+    "owner": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+    "sequence": "5242880"
+  },
+  "operations": [
+    {
+      "body": {
+        "maxFee": "200000",
+        "op": {
+          "approved": false,
+          "outputs": [
+            {
+              "amount": "5",
+              "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26"
+            }
+          ],
+          "type": "pay"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242880",
+        "validUntil": "1900000000"
+      },
+      "bytes": "0101f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298080c002c09a0c80e6fe890701000172ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a0500",
+      "fee": "5643",
+      "id": "110cd8f37052ae5b308ddec5c978aaa74067cc4bc58afbe52e775163619ede56",
+      "message": "432fba967d0c9f3ef326fdf64b617d2046cb22008ba35358acae1d69b828d7765a2490a5f6d727a89547836bb9bc85ddb99f72a68fddbf4cfabc1b2ae959328d",
+      "name": "payment, format 1",
+      "size": 3393,
+      "sponsorMessage": "c46e2d207dafd31a14914c90e8ab94b6c9c0fdab5eca060eaab4badd249ceb8a02419f692f172621e49a0e211c6d845437410e4c4af55dc7b65514e8d326d0b9"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200001",
+        "op": {
+          "approved": true,
+          "outputs": [
+            {
+              "amount": "1",
+              "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26"
+            },
+            {
+              "amount": "18446744073709551614",
+              "reference": "abababababababababababababababababababababababababababababababab",
+              "to": "tquaco18uc7rgp2nd60z802rep0uhamcdkf00kkatlaqsmsd8f2d0786t9sxed7uh"
+            }
+          ],
+          "type": "pay"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242881",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298180c002c19a0c80e6fe8907b0db060001010272ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a01003f31e1a02a9b74f11dea1e42fe5fbbc36c97bed6eaffd0437069d2a6bfc7d2cbfeffffffffffffffff0101abababababababababababababababababababababababababababababababab",
+      "fee": "9781",
+      "id": "b1cf9e6e6c5044cfebf6c583ef5b4e28f8001d9d49eb1783bcc72730e630e6f5",
+      "message": "558ed95bb369cecdf9049e89f060f1faf4321fd4e855fc9bab652b6232425b63fc68cc26b3eb8d80dbac0376b8b3dd28125e8861d5a45396ef728c3bc9bd42d8",
+      "name": "payment list",
+      "size": 6781,
+      "sponsorMessage": "f7d4fc3326be84583a3f9bbefc3712c63fbd02e542a17a7448e72652d2f87a46f2538a6f28b57bfa3f8f426c3f3ca2a1622729a000e037ff052a200d01387c17"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200002",
+        "op": {
+          "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26",
+          "type": "close_account"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242882",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298280c002c29a0c80e6fe8907b0db06001072ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a",
+      "fee": "5393",
+      "id": "bd2d7983fa601800869cf5e4adadad1cc1578ef613000a56620c7f06759cfff9",
+      "message": "42c48c6cdb763f01a1e4cff3c43536ddb97452f46f88a103daa96c35f40e5d6fc7c57ab6e622b00525fd419715a9657e2b8be1774aeecc1b5357382030c56a7f",
+      "name": "close account",
+      "size": 3393,
+      "sponsorMessage": "405ad59ebbb07f6f9a225fc4f90741359d6d9afb8c952451c3a1e61b79c7161be5714aa3690e4e02d04ede2f731a8000d31fc0688f85d628a6d445bea836bf2c"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200003",
+        "op": {
+          "cap": "1000000",
+          "decimals": 2,
+          "initial": "1000000",
+          "metadata": null,
+          "minter": null,
+          "symbol": "DEMO",
+          "type": "create_asset"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242883",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298380c002c39a0c80e6fe8907b0db0600200444454d4f02c0843d00c0843d00",
+      "fee": "5625",
+      "id": "41edcf2def6e05c33e45d900bb54e930c0dbeb39587c566b627efc7cb801c3c9",
+      "message": "a19e0d8f07a628ff8f5f1f7aeaf21564b86aa4185b0eb733ab388b2d73d054a11c8587e34bb23b72370b4244c38704eb11afeb5a540ccda7d7ecea88d314e2e2",
+      "name": "create a fixed supply",
+      "size": 3375,
+      "sponsorMessage": "4ad0412a549c13c41cd06c370c10b2714067ad80f33296718dd041607f57af57f41baa0dc37201b939780120b65149ee41df82ce83afce1d0fed25ccd24d46b8"
+    },
+    {
+      "body": {
+        "maxDeposit": "0",
+        "maxFee": "200004",
+        "op": {
+          "cap": "1000000",
+          "decimals": 2,
+          "initial": "0",
+          "metadata": "0101010101010101010101010101010101010101010101010101010101010101",
+          "minter": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+          "symbol": "Pts1",
+          "type": "create_asset"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242884",
+        "sponsor": "tquaco13zz9kev8wn5cmqt28jd2g06paz6x20dj32v2s235v2ch4ucpc87syg6c3p",
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298480c002c49a0c80e6fe8907000188845b658774e98d816a3c9aa43f41e8b4653db28a98a82a3462b17af301c1fd20045074733102c0843d0101010101010101010101010101010101010101010101010101010101010101010001f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f2029",
+      "fee": "9526",
+      "id": "8a1e2295b1ea62a3d62608243d1682c8dd6badafb3a57fe47e0e31d970970184",
+      "message": "624ce169f8cffba7771c8bb981bf540cea386cb59db048df91202861e59541c3339e168b6960fe8960bea0535058b5dc4b2b65869d61f886fa5c9d246a65c2ef",
+      "name": "create with a minter",
+      "size": 6776,
+      "sponsorMessage": "df5fecccd62f4fecc59510e10f9d05455c4919cb6c122e08c68c41b8100f670dda7224db51e927e009cbdd0324156196165e878aabca4b9f3efa4bee210025ff"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200005",
+        "op": {
+          "approved": false,
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "outputs": [
+            {
+              "amount": "1",
+              "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26"
+            },
+            {
+              "amount": "18446744073709551614",
+              "reference": "abababababababababababababababababababababababababababababababab",
+              "to": "tquaco18uc7rgp2nd60z802rep0uhamcdkf00kkatlaqsmsd8f2d0786t9sxed7uh"
+            }
+          ],
+          "type": "transfer_asset"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242885",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298580c002c59a0c80e6fe8907b0db06002100c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e0272ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a01003f31e1a02a9b74f11dea1e42fe5fbbc36c97bed6eaffd0437069d2a6bfc7d2cbfeffffffffffffffff0101abababababababababababababababababababababababababababababababab",
+      "fee": "6504",
+      "id": "e9eefdfb43116f78db42c9fe8baff9705c76264f40167ab41571a24d7abd9936",
+      "message": "33027819cff7b727ce343c77ce1bc4c93f030f95637fc150b27d3df20e770438ed2dff89daef9992c620cc7f7c186d0ac661013478159f0f1d6493a526986ef0",
+      "name": "transfer",
+      "size": 3504,
+      "sponsorMessage": "73f0e78965bc2b7cd19aedc48f50e5c3130b7a3e7711d382beed77d77eb4bfe43981766b211b0f1596e4e42ed4d7e1c2b78445eb63da4a05a9eb70da83c2a826"
+    },
+    {
+      "body": {
+        "maxDeposit": "0",
+        "maxFee": "200006",
+        "op": {
+          "approved": true,
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "outputs": [
+            {
+              "amount": "1",
+              "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26"
+            },
+            {
+              "amount": "18446744073709551614",
+              "reference": "abababababababababababababababababababababababababababababababab",
+              "to": "tquaco18uc7rgp2nd60z802rep0uhamcdkf00kkatlaqsmsd8f2d0786t9sxed7uh"
+            }
+          ],
+          "type": "transfer_asset"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242886",
+        "sponsor": "tquaco13zz9kev8wn5cmqt28jd2g06paz6x20dj32v2s235v2ch4ucpc87syg6c3p",
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298680c002c69a0c80e6fe8907000188845b658774e98d816a3c9aa43f41e8b4653db28a98a82a3462b17af301c1fd2101c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e0272ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a01003f31e1a02a9b74f11dea1e42fe5fbbc36c97bed6eaffd0437069d2a6bfc7d2cbfeffffffffffffffff0101abababababababababababababababababababababababababababababababab",
+      "fee": "14152",
+      "id": "7179de47d3c0ed3855da008103ddfd979ac690809200682f47e5da3af0e97a89",
+      "message": "b412bdec02bb5e3bace71da5f0b8a6964d57d6adfb53798047b5e44f42b1124b808d8d8d53f17cbff2b05aaacbb9faecf76e59b3fa68823b54cc3e885be1ce69",
+      "name": "sponsored and approved transfer",
+      "size": 10152,
+      "sponsorMessage": "a2119343207c4a2935ecd75996de915e12669e68cdbfb50ea007e01da513c5ff8f8e6e9e15fdf8dbb2bb5dc3a4cf32e9c1a2d67a156946403548a9138868195f"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200007",
+        "op": {
+          "amount": "128",
+          "approved": false,
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26",
+          "type": "mint"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242887",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298780c002c79a0c80e6fe8907b0db06002200c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e72ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a8001",
+      "fee": "5928",
+      "id": "ca93a95b499a730dec29eb34e2ace2bc76b1b12adbe728c6ef2b309c4eb3896b",
+      "message": "4477d1f7fe8e1a7aef7e609569eef403c75ec6fd9da4c750c607ac49e1bca3d367da0006a674c72c1f25cffd1af3033b32cba93c15582629db8f6c1a52a033fa",
+      "name": "mint",
+      "size": 3428,
+      "sponsorMessage": "96271419f09df382ac76f09e30696c5b1eadbac6cf509a558166a80e6f42492fd757bb9570f4654c02766419c562c14450c0e9d740899ab0dac2c1aea83aace3"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200008",
+        "op": {
+          "amount": "127",
+          "approved": false,
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "type": "burn"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242888",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298880c002c89a0c80e6fe8907b0db06002300c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e7f",
+      "fee": "5645",
+      "id": "8589f0c50a71becac72ea7b845757b35281a2259d38e5a72211557596281b55f",
+      "message": "abdaba8b4aa2400e34613eeb0e802fb978511aca722b75ac148f782f53fbd949f7363143f8836c32df56ea3ebf5f33015f2f26f303368584f51bda1dede0d01d",
+      "name": "burn",
+      "size": 3395,
+      "sponsorMessage": "be293bba21685bf85a84321409982107275bc150f74a80baaa67610ee7769fb9fee4a8bd000e591582a2672bddb60f124c8a1c6d290b229c87b7bc15747e1c0b"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200009",
+        "op": {
+          "approved": false,
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "minter": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26",
+          "type": "set_minter"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242889",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298980c002c99a0c80e6fe8907b0db06002400c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e0172ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a",
+      "fee": "5427",
+      "id": "1f0cf42520b6a0d17afae3c0c9551eaecd4b648f8844546c0154b84022f7dd84",
+      "message": "48349889ff07fca32e2cedce51b05f5b5325da1888e7bfee29bc0df6310d3fa2c1d015853754abfa6c394ef4120e62f65a08feaefbc95ba87c89961857d15200",
+      "name": "offer minting right",
+      "size": 3427,
+      "sponsorMessage": "6d4c867843f92562e6e9361a886cbf1385a7f9d0fc9545876000f2d196a2b8021596c8ca174aba66b7d2529ebe795adc3a7300a74e5ba58b464f73c36c23ae08"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200010",
+        "op": {
+          "approved": true,
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "minter": null,
+          "type": "set_minter"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242890",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298a80c002ca9a0c80e6fe8907b0db06002401c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e00",
+      "fee": "9204",
+      "id": "bc99550ce097fba9d9761d6a372c15078e01b839436917ddb71a6f52d238f41b",
+      "message": "00a3d2a985a38fb9d787aa21922dd0a65a7d9960ba231d57fb087bd0481ea5a3385f6f29533301965f90d8c8b975c85cfe8e23fe103f480960bffaaf18e25935",
+      "name": "end minting forever",
+      "size": 6704,
+      "sponsorMessage": "5068636cdcbb68277fb5ac4143039701603f0b7739392e65a30dcb72128c0c2cdbf9d8ed25c2542b3bc49d60135c2b94c092cc3b4b02485b60234504f23aba43"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200011",
+        "op": {
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "type": "accept_minter"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242891",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298b80c002cb9a0c80e6fe8907b0db060025c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+      "fee": "5393",
+      "id": "961faca17b2f1923f138d1991d3c6f093c7624d5b9286d855792209383e33f16",
+      "message": "0dbb5f50f9cda34fc58e3edd4b13f2159b9d6602bd62dbee1267e07ecc9dc8c98f82b00130d1d6fb3e6f2d61286cdc853efa99db589bffd2467c50086b5d997e",
+      "name": "accept minting right",
+      "size": 3393,
+      "sponsorMessage": "1891ff6e961cd44b5f17f849e7bce82448e7110586a6052c1844d9c25ff29b44494c3b1a9a5e44b5d1fe42daf877aa7598ff2493ed20f0f8a7663f93f4a9e73d"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200012",
+        "op": {
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "type": "close_asset"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242892",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298c80c002cc9a0c80e6fe8907b0db060026c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+      "fee": "5393",
+      "id": "5ede721d232bd2694f9fac30b33ed5dd11e1359abc0e032fd22f68265ccb4831",
+      "message": "ded2e5c0b018ba4e847a64ff6ad946623f275d20ec4267516d55deccbc3e2945e9fd84d4414e21bf06f5ac1a2e6d83729bf0b787a5906385beafaaef0920667c",
+      "name": "close asset",
+      "size": 3393,
+      "sponsorMessage": "cd2f71a5d989b36ac6a9b6f50bb51b52981caaef51d756fcc01014fbc3addc1b11c1ecede2435c410f8fe191fb86e8a0015c63c4a6a3664b3861ab7f0c3e422c"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200013",
+        "op": {
+          "agent": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26",
+          "agentKey": "0b0dd2bc2da934cbd7cceaa7e266d9ccbc7d31b5ce41555d15ba2fa8225a82c979fde4232628b712d44ca61c1b62d58d041546c8a2de9e579635ea88d111550377f43c877b827114a99de24d8faf99a30db2f61c3b83f71e449cfa61f9468ca4ac155f49dde9a498a2bb31d1e63b2e5801f6fe0434915b1828da665788b8e3dd83873db37c02a431c2fcc6f35180e9ffe8841fa25140e69db395c97dd9012e2a40ea41000f519a3f4e9d6e75759ab509047a151502efc2d106704cd38acb254027c60f6b728925fd8d5e59a650341496cd79135d3a1a6ba16823349e599622ad43125152dcef79de914e3783af04b3cdea9d76a618c4a112d53982634b4833036ca04f4141fbe9d6f8c52aee2e955e93f2d91e0bba9f739607de71a633221eba2611dff95efcfb8fb4544593ba0e1ea0cee43f8b3c7caecb313caced3a7132cd9d6144dcb59f8d6507579f459e92a09fcbd90a08272db4cfc88e3e08d3f1902ce35177542b4ed670cceeb27f1ee6e06d9617c668e490e182f503d71576bcc2b632ea04e996c4544ad979d6f778ef378cb711882e38382eec342032c005c194252154415c23e1341d3506299a03745327a07e48677a7e60be5cab1f18d99772532f650c3471299aaeff55607faaf24324a268d8fcc12f836a567eb48930bf4f6a94f91705120db6f80ead13aa7bef5849aaf224fa4aa7c68215e963c742c77823e7db6db2d362cf6d23cbd14985960c887a3fecf304ca64464dcaccb9ddac591383857b5019194a9f30393c77f54b2e57374344ec9456b302d546905c4b4367ea8f44dcc061f70422e12bb054518dd2d57e139c46610e369f6b2bae1b7299b1a677c01b0fae968ee57e9a596a7d1160b6dc1e8757dc67867cb0eb2fcc6844c94cef4582e64d6fc6ea7087b01f32d158664dc860ec10dcfcf74666d973c0da57bdd4b187da6c093b32376dcc725a814baf539c0ce282c79add07dfb4f4bededb3cea8283df0b0321500bdfcc1714f66bc417b8b6e82f632042bb45b55f0b621a987e142a69f17170e3cd4122ccf5afa3d48666aa7431a20af18285b4b4f8b468501731f928d259785b0a3f6a51a88c9b684503306094baf950c160e967700a93a2d95ed589134170585334078500d6d11cea5a50cf120928c1abeb6385982a32069ba0bb3358a19f64ae0ec7bf28ccf36a8e19e63a9296294d33dd1c8f5d1cd13410ab7f4c2a595517cee1188621fe6b29d788e4d3cf11035d654faf58cd75d4b8a6a383df03ad0e70060841227c5354dea95a92dfb54ef58e96a2e4928e8d29b430a30089aefc71db3bbf252802ad7b836bba5a5688c70cc3a8c6e6ac7273ecd0460034549ffa1821e88d735e18a201735a7f66dbd16ba07e4bfbe508e0449a1433e00e03c5fd218c8fb80420d9d5d41403add1c747bcccc7e1da7c6130a674b05cc17afb613f68bf6b52a8f6cb1783b5e5ea181f65ca79af418f8de314495fb17b4c59594379d65d20c907b3a51be9472296581195ac63212060bb387edd444e468a4ed4fdc15b6f48db1ff73dc166a65112590a1b8bc05fa7f4a995da9a829deb1c57dbb074025bc75404c622a2325245a60728fe6c43d5e29a6383b0e04cddfb9421b2f3d9492872ba735bee1d9b57a1ba2c01ce5e1fbad300c329ae3f581e732586d4860790a1c84643d43380439c3afce11adb7930e843de4654c7752651b816acf23bddefcdccf720c5bc982f9fc027f53eb7d7f8fec2813bb286fba6fa245d7c72c05e2fbd8c2d491bf3c2bbacec937415d79793a29f9243c1732a60c47f104018aa2adfaedd7f832110e2c9861f6d9dcaf052af1f24099528bfe3c8420beb457ccda0ef0f1fbf865db655d9202260c2992c9b425c2834de979009144fec4a664a5f4aa0b39caae5511c32fd92a6a18d9f89fbf7b8da39fd6504f630a46012c6dd684eb75db2a07bafe0c9a390602bd332f0dca16958b7f3a68f189f4d11c180974bc317c04b7580e396de07d835912b6714e3a1a66b517c4e67f42e3deb24576e9a79c5bdf78f93ee05a8efde25b943e20bd6b15af71e754308cf521287de3564ca757c989262827226c4d2e443b11cc54a498ef357243e81b6e05d82fb61793a5eb975ae61a75bbeb75b3d3c7cac9f0e62c06e38a6287acc4b7ca7758a7ae6359b5f16972d0b567ce44229e3a2e1954b3a1e9663cff6c9f7a972d896869e55e30d9933a342bc3ad359cc439ddd4cfdbd006a826a0bc8f5e2a846ad0cf959d6e03364509388992fdcd274d2982b119ee0b1f6bf34230d042ee9d7ff2176c2d7bf31e04511cc6e9e54851da26a7b7cc8ea2fcc407fbef6e88f27b0ff1e553244f668346b4202e5279dad099f2143909e97c4d5b442ff83df4ae08628112f79f11bb790f84a0798868c227a2ed73dc1628649634cd87213928850c706a9591fc67dfb93138da6536bd7c5e03d17b5107d5f940906b85e0854b4bd5f7f1fca53d2a26929e47bb0a3378567088522a1c9174e35f982c0b8eb8b500aaa3bbe387a7d2a938a421e04cfd41b60be4edd80bff7a98d1d2eb9a1cdc19e7b3f3f753952b4439c382bf5ca58989ead870f59acc418ed7422333e179d620cd5f8500f2a48567e9d7b1a632beb37d1c58e1885394e89371d441423d0090f09f3247cabaa75ea7444e90165ab1d8c2f9d8e9cea81bbf1f2a52516e3b3c9546c3bd6f27ba1d3e9a2e1cc38309fae9d506d6068347a1d9922247f1c08c64f9d16681999ea",
+          "asset": null,
+          "costsPerDay": "0",
+          "expiresAt": "1900000000",
+          "perDay": "10000000",
+          "perPayment": "2000000",
+          "recipients": [],
+          "total": null,
+          "type": "grant_mandate"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242893",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298d80c002cd9a0c80e6fe8907b0db06001172ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a01010b0dd2bc2da934cbd7cceaa7e266d9ccbc7d31b5ce41555d15ba2fa8225a82c979fde4232628b712d44ca61c1b62d58d041546c8a2de9e579635ea88d111550377f43c877b827114a99de24d8faf99a30db2f61c3b83f71e449cfa61f9468ca4ac155f49dde9a498a2bb31d1e63b2e5801f6fe0434915b1828da665788b8e3dd83873db37c02a431c2fcc6f35180e9ffe8841fa25140e69db395c97dd9012e2a40ea41000f519a3f4e9d6e75759ab509047a151502efc2d106704cd38acb254027c60f6b728925fd8d5e59a650341496cd79135d3a1a6ba16823349e599622ad43125152dcef79de914e3783af04b3cdea9d76a618c4a112d53982634b4833036ca04f4141fbe9d6f8c52aee2e955e93f2d91e0bba9f739607de71a633221eba2611dff95efcfb8fb4544593ba0e1ea0cee43f8b3c7caecb313caced3a7132cd9d6144dcb59f8d6507579f459e92a09fcbd90a08272db4cfc88e3e08d3f1902ce35177542b4ed670cceeb27f1ee6e06d9617c668e490e182f503d71576bcc2b632ea04e996c4544ad979d6f778ef378cb711882e38382eec342032c005c194252154415c23e1341d3506299a03745327a07e48677a7e60be5cab1f18d99772532f650c3471299aaeff55607faaf24324a268d8fcc12f836a567eb48930bf4f6a94f91705120db6f80ead13aa7bef5849aaf224fa4aa7c68215e963c742c77823e7db6db2d362cf6d23cbd14985960c887a3fecf304ca64464dcaccb9ddac591383857b5019194a9f30393c77f54b2e57374344ec9456b302d546905c4b4367ea8f44dcc061f70422e12bb054518dd2d57e139c46610e369f6b2bae1b7299b1a677c01b0fae968ee57e9a596a7d1160b6dc1e8757dc67867cb0eb2fcc6844c94cef4582e64d6fc6ea7087b01f32d158664dc860ec10dcfcf74666d973c0da57bdd4b187da6c093b32376dcc725a814baf539c0ce282c79add07dfb4f4bededb3cea8283df0b0321500bdfcc1714f66bc417b8b6e82f632042bb45b55f0b621a987e142a69f17170e3cd4122ccf5afa3d48666aa7431a20af18285b4b4f8b468501731f928d259785b0a3f6a51a88c9b684503306094baf950c160e967700a93a2d95ed589134170585334078500d6d11cea5a50cf120928c1abeb6385982a32069ba0bb3358a19f64ae0ec7bf28ccf36a8e19e63a9296294d33dd1c8f5d1cd13410ab7f4c2a595517cee1188621fe6b29d788e4d3cf11035d654faf58cd75d4b8a6a383df03ad0e70060841227c5354dea95a92dfb54ef58e96a2e4928e8d29b430a30089aefc71db3bbf252802ad7b836bba5a5688c70cc3a8c6e6ac7273ecd0460034549ffa1821e88d735e18a201735a7f66dbd16ba07e4bfbe508e0449a1433e00e03c5fd218c8fb80420d9d5d41403add1c747bcccc7e1da7c6130a674b05cc17afb613f68bf6b52a8f6cb1783b5e5ea181f65ca79af418f8de314495fb17b4c59594379d65d20c907b3a51be9472296581195ac63212060bb387edd444e468a4ed4fdc15b6f48db1ff73dc166a65112590a1b8bc05fa7f4a995da9a829deb1c57dbb074025bc75404c622a2325245a60728fe6c43d5e29a6383b0e04cddfb9421b2f3d9492872ba735bee1d9b57a1ba2c01ce5e1fbad300c329ae3f581e732586d4860790a1c84643d43380439c3afce11adb7930e843de4654c7752651b816acf23bddefcdccf720c5bc982f9fc027f53eb7d7f8fec2813bb286fba6fa245d7c72c05e2fbd8c2d491bf3c2bbacec937415d79793a29f9243c1732a60c47f104018aa2adfaedd7f832110e2c9861f6d9dcaf052af1f24099528bfe3c8420beb457ccda0ef0f1fbf865db655d9202260c2992c9b425c2834de979009144fec4a664a5f4aa0b39caae5511c32fd92a6a18d9f89fbf7b8da39fd6504f630a46012c6dd684eb75db2a07bafe0c9a390602bd332f0dca16958b7f3a68f189f4d11c180974bc317c04b7580e396de07d835912b6714e3a1a66b517c4e67f42e3deb24576e9a79c5bdf78f93ee05a8efde25b943e20bd6b15af71e754308cf521287de3564ca757c989262827226c4d2e443b11cc54a498ef357243e81b6e05d82fb61793a5eb975ae61a75bbeb75b3d3c7cac9f0e62c06e38a6287acc4b7ca7758a7ae6359b5f16972d0b567ce44229e3a2e1954b3a1e9663cff6c9f7a972d896869e55e30d9933a342bc3ad359cc439ddd4cfdbd006a826a0bc8f5e2a846ad0cf959d6e03364509388992fdcd274d2982b119ee0b1f6bf34230d042ee9d7ff2176c2d7bf31e04511cc6e9e54851da26a7b7cc8ea2fcc407fbef6e88f27b0ff1e553244f668346b4202e5279dad099f2143909e97c4d5b442ff83df4ae08628112f79f11bb790f84a0798868c227a2ed73dc1628649634cd87213928850c706a9591fc67dfb93138da6536bd7c5e03d17b5107d5f940906b85e0854b4bd5f7f1fca53d2a26929e47bb0a3378567088522a1c9174e35f982c0b8eb8b500aaa3bbe387a7d2a938a421e04cfd41b60be4edd80bff7a98d1d2eb9a1cdc19e7b3f3f753952b4439c382bf5ca58989ead870f59acc418ed7422333e179d620cd5f8500f2a48567e9d7b1a632beb37d1c58e1885394e89371d441423d0090f09f3247cabaa75ea7444e90165ab1d8c2f9d8e9cea81bbf1f2a52516e3b3c9546c3bd6f27ba1d3e9a2e1cc38309fae9d506d6068347a1d9922247f1c08c64f9d16681999ea0080897a80ade204000080e6fe890700",
+      "fee": "7613",
+      "id": "47cd3e6a31ce273c5cb966ae43345b7139117e1a91ea62f97f384f10c1319c36",
+      "message": "7d0fbd19bfd73afb084c45a724ea74e8318f5b1ba0eb55ae27b57c761ab50bb60be797944ec56e400a37a6fbbad560852d1b6bc76f0a56ff593fb19ef28c0859",
+      "name": "mandate for QUACO",
+      "size": 5363,
+      "sponsorMessage": "5c7e5199b12bde3efb4c6945b2cb990626716e19964964f21eb616b4c7aae51a5b4df3fcde627756c566538cb1a0c9bc697bcbe7a232b83f7c56643e60064915"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200014",
+        "op": {
+          "agent": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26",
+          "agentKey": null,
+          "asset": "c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e",
+          "costsPerDay": "100000",
+          "expiresAt": "1900000000",
+          "perDay": "10000000",
+          "perPayment": "2000000",
+          "recipients": [
+            "tquaco18uc7rgp2nd60z802rep0uhamcdkf00kkatlaqsmsd8f2d0786t9sxed7uh",
+            "tquaco13zz9kev8wn5cmqt28jd2g06paz6x20dj32v2s235v2ch4ucpc87syg6c3p"
+          ],
+          "total": "50000000",
+          "type": "grant_mandate"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242894",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298e80c002ce9a0c80e6fe8907b0db06001172ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a0001c6cff4e98070d71982118624c414779e15aa6ca00b508d299252587c3192560e80897a80ade204a08d060180e1eb1780e6fe8907023f31e1a02a9b74f11dea1e42fe5fbbc36c97bed6eaffd0437069d2a6bfc7d2cb88845b658774e98d816a3c9aa43f41e8b4653db28a98a82a3462b17af301c1fd",
+      "fee": "5762",
+      "id": "8525f578ef1677a16dbb9c1b96a6b93f22bd599849e198b83fc4a330201ff130",
+      "message": "56ef5b6cafa65afae64f511c1521775d26e91342d6d7462a2e879e56b91ba3b30f102b20db2649e3523821fd4d266f371a7551dffe3f10fdccaee47ca9898be5",
+      "name": "mandate for a token",
+      "size": 3512,
+      "sponsorMessage": "ad3a4bdd70a1e1334e089ab7d687516013b7f65ae2c641efad6540eb1f128958a97026c922ae9f44468e22c377c3d58e0431cef24a40a91085c9515061f8954e"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200015",
+        "op": {
+          "mandate": "e299273edc6f296848f14c6bf8fff6f2c34ac5bcbe7494d64b66d268e1c38284",
+          "type": "revoke_mandate"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242895",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20298f80c002cf9a0c80e6fe8907b0db060012e299273edc6f296848f14c6bf8fff6f2c34ac5bcbe7494d64b66d268e1c38284",
+      "fee": "5393",
+      "id": "b1a654c28ba3e31bd00e3c45d537d67a5a4ad155890be0b85ee1f86a4440b7c8",
+      "message": "0b7c47bccb6a0a930e1d7fc5ccc9dec5f97af72875248a844a83feee52b8e3ad151cecbe7ec17262c7622e4ebea0c96a7cc7a6b9d8b75b93b90e1330bde6e4c0",
+      "name": "revoke mandate",
+      "size": 3393,
+      "sponsorMessage": "e4d3c43536f0d432d2ecbfd5c153d5fa9645d345dcfb5997651dc983e07ff938ed7eed881262d9f500e6d24f5b662e5891016f955b965f0ad148401eeb832358"
+    },
+    {
+      "body": {
+        "maxDeposit": "110000",
+        "maxFee": "200016",
+        "op": {
+          "mandate": "e299273edc6f296848f14c6bf8fff6f2c34ac5bcbe7494d64b66d268e1c38284",
+          "outputs": [
+            {
+              "amount": "1",
+              "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26"
+            },
+            {
+              "amount": "18446744073709551614",
+              "reference": "abababababababababababababababababababababababababababababababab",
+              "to": "tquaco18uc7rgp2nd60z802rep0uhamcdkf00kkatlaqsmsd8f2d0786t9sxed7uh"
+            }
+          ],
+          "type": "agent_pay"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242896",
+        "sponsor": null,
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20299080c002d09a0c80e6fe8907b0db060013e299273edc6f296848f14c6bf8fff6f2c34ac5bcbe7494d64b66d268e1c382840272ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a01003f31e1a02a9b74f11dea1e42fe5fbbc36c97bed6eaffd0437069d2a6bfc7d2cbfeffffffffffffffff0101abababababababababababababababababababababababababababababababab",
+      "fee": "6753",
+      "id": "5b8ac75348c61cb5dbc30c40015701eed4e204c8d02b911ce5862b4ad2cf271d",
+      "message": "82c001e2241730a244b6eea04f6087003218e7304bf276d0e655a56a8ab21660a4edc8ec96f11eb74033c37bff7bf9f7e50208b01192af767e51d0a6aa81b567",
+      "name": "payment of an agent",
+      "size": 3503,
+      "sponsorMessage": "0ecd34dc5e07de30e9f190bd352ee55bd60ab5d3b88d68cad71673a011212eb71e53f9eb55f4608965534dcdda18494e4882eb74db596f129fa9f77d5ed780c1"
+    },
+    {
+      "body": {
+        "maxDeposit": "0",
+        "maxFee": "200017",
+        "op": {
+          "mandate": "e299273edc6f296848f14c6bf8fff6f2c34ac5bcbe7494d64b66d268e1c38284",
+          "outputs": [
+            {
+              "amount": "1",
+              "to": "tquaco1wt4yjgs5rrr8f37h92y7r3ycrw9cpnj6mqjtude4wv4d9c3n2faqqffu26"
+            },
+            {
+              "amount": "18446744073709551614",
+              "reference": "abababababababababababababababababababababababababababababababab",
+              "to": "tquaco18uc7rgp2nd60z802rep0uhamcdkf00kkatlaqsmsd8f2d0786t9sxed7uh"
+            }
+          ],
+          "type": "agent_pay"
+        },
+        "sender": "tquaco17mtylt04cfagwya74q4q42k3l3e035ar2gqna32wwu2erqj0yq5s77a2lm",
+        "sequence": "5242897",
+        "sponsor": "tquaco13zz9kev8wn5cmqt28jd2g06paz6x20dj32v2s235v2ch4ucpc87syg6c3p",
+        "validUntil": "1900000000"
+      },
+      "bytes": "0201f6d64fadf5c27a8713bea82a0aaad1fc72f8d3a352013ec54e771591824f20299180c002d19a0c80e6fe8907000188845b658774e98d816a3c9aa43f41e8b4653db28a98a82a3462b17af301c1fd13e299273edc6f296848f14c6bf8fff6f2c34ac5bcbe7494d64b66d268e1c382840272ea49221418c674c7d72a89e1c4981b8b80ce5ad824be3735732ad2e233527a01003f31e1a02a9b74f11dea1e42fe5fbbc36c97bed6eaffd0437069d2a6bfc7d2cbfeffffffffffffffff0101abababababababababababababababababababababababababababababababab",
+      "fee": "10592",
+      "id": "02e573f5585185d5103736a3e1db8fdb850114cbab9ee8f04bb6c7213e1f515a",
+      "message": "2b09c373c45df54fffcd192496a390c1362432f6940daf974802d45bd2c49a6c1bca75c3afd80696762720cccaaba0e2d4aabe58bf6fba99a1c2ef53c38021b9",
+      "name": "sponsored payment of an agent",
+      "size": 6842,
+      "sponsorMessage": "7de915b0b6d831da4b98a3158f41c01b592fa3cb80af337627ba0a28f9ce5ec7319095a1aff1a6c06322ca1cbc8144f265be09f236362e164eaa5b85166b1f06"
+    }
+  ]
+}
