@@ -18,6 +18,12 @@ node examples/payment.ts
 
 The example makes a wallet, gets 10 test coins and pays 1 QUACO. It ends with a link to the final payment in the explorer.
 
+In your own project, install the SDK from GitHub. It is not on npm yet.
+
+```bash
+npm install github:yevhenalshan/quaco-sdk
+```
+
 ```ts
 import { QUACO, Testnet, Wallet } from "@quaco/sdk";
 

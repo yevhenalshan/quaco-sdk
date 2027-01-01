@@ -2,6 +2,7 @@ import { randomBytes } from "@noble/hashes/utils.js";
 import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
 import { addressOf } from "./address.ts";
 import { concat, fromHex, toHex } from "./codec.ts";
+import { toBase64 } from "./http402.ts";
 import {
   type Body,
   TAG_APPROVE,
@@ -35,6 +36,12 @@ export class Wallet {
   /** Call only to store the key. */
   exportSeed(): string {
     return toHex(this.#seed);
+  }
+
+  /** What an agent shows to its owner. The Quaco wallet reads it and grants a mandate to this key. Not a secret. */
+  agentCode(): string {
+    const key = toBase64(this.publicKey).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+    return `quaco-agent:${this.address}?key=${key}`;
   }
 
   sign(body: Body, chain: string, tag: string): Uint8Array {
