@@ -12,6 +12,10 @@ test("keys and addresses match the core", () => {
     assert.equal(new sdk.Wallet(k.seed).address, k.address);
     assert.equal(sdk.encodeAddress(sdk.decodeAddress(k.address)), k.address);
   }
+  // The Quaco wallet reads this code: the key must survive it and belong to the address.
+  const w = new sdk.Wallet(v.keys[0].seed), code = new URL(w.agentCode());
+  assert.equal(code.protocol + code.pathname, `quaco-agent:${w.address}`);
+  assert.deepEqual(new Uint8Array(Buffer.from(code.searchParams.get("key")!, "base64url")), w.publicKey);
   const a: string = v.keys[0].address;
   const typo = a.slice(0, -1) + (a.endsWith("q") ? "p" : "q");
   for (const bad of [typo, a.toUpperCase(), a.slice(1), "", a + "q"]) {
