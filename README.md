@@ -45,6 +45,9 @@ await testnet.send(wallet, { type: "transfer_asset", asset: assetId, outputs: [{
 
 To look at a real one, take the test token `QTEST`: `b53eda2c9f63b3176e0d4b7ea3a192ec9cd298c8bfda544e5f0d14420c7222f8`.
 
+After a key change or a recovery an account keeps its address. Tell the wallet which account its key signs for:
+`new Wallet(newSeed, accountAddress)`.
+
 Identify a token by its full asset id. Anyone can create another token with the same symbol.
 
 ## Let an AI agent pay
@@ -104,6 +107,8 @@ Errors are `QuacoError` with a stable `code`.
 |---|---|
 | `NO_ACCOUNT` | The address has never received coins |
 | `INSUFFICIENT_FUNDS` | Add coins, and count the fee and the deposit |
+| `LIMIT_EXCEEDED` | The account has a recovery key, and this is above its daily limit. Send less, or approve it in the Quaco wallet |
+| `BAD_SIGNATURE` | The account has another key now. See [Send a token](#send-a-token) |
 | `BAD_SEQUENCE` | Another payment of this wallet came first. Call `prepare` again |
 | `NO_MANDATE`, `BUDGET_EXCEEDED`, `RECIPIENT_NOT_ALLOWED` | The mandate is gone or does not allow this payment |
 | `NOT_INCLUDED` | The time limit passed and nothing happened. Prepare a new payment |

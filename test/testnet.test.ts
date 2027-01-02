@@ -62,6 +62,62 @@ test("a token transfer has a separate limit for deposits", async () => {
   assert.equal((await net().holdings(sender.address))[0]!.amount, 9007199254740993n);
 });
 
+test("what the nodes would keep without an answer is refused before signing", async () => {
+  reset();
+  const refusal = async (from: sdk.Wallet, op: sdk.Operation) => net().prepare(from, op).then(() => null, (e) => e.code);
+  const send = (amount: number, id = asset): sdk.TransferAsset => ({ type: "transfer_asset", asset: id, outputs: [{ to: known.address, amount }] });
+  const coins = (amount: number): sdk.Pay => ({ type: "pay", outputs: [{ to: known.address, amount }] });
+  const now = Math.floor(Date.now() / 1000), before = { ...accounts };
+  const set = (limit: any, spent = 0, start = 0, tokens: any = [{ asset, amount: "1000", window: { start: 0, base: "0", spent: "0" } }]) =>
+    (accounts[sender.address] = { balance: 1_005_616, sequence: 7, has_key: true, tokens, security: { recovery: limit && { key: "", limit, window_start: start, window_base: 1_000_000, spent } } });
+  // Not even the fee.
+  assert.equal(await refusal(known, send(1)), "INSUFFICIENT_FUNDS");
+  set(null);
+  assert.equal(await refusal(sender, coins(2_000_000)), "INSUFFICIENT_FUNDS");
+  assert.equal(await refusal(sender, coins(900_000)), null);
+  assert.equal(await refusal(sender, send(1001)), "INSUFFICIENT_FUNDS");
+  assert.equal(await refusal(sender, send(1000)), null);
+  // The gateway does not list every token.
+  assert.equal(await refusal(sender, send(1000, other)), null);
+  set({ percent: 10 });
+  assert.equal(await refusal(sender, coins(99_000)), null);
+  assert.equal(await refusal(sender, coins(101_000)), "LIMIT_EXCEEDED");
+  assert.equal(await refusal(sender, send(100)), null);
+  assert.equal(await refusal(sender, send(101)), "LIMIT_EXCEEDED");
+  // The deposit for a new account counts too, the fee does not.
+  assert.equal(await refusal(sender, { type: "pay", outputs: [{ to: fresh.address, amount: 2000 }] }), "LIMIT_EXCEEDED");
+  set({ percent: 10 }, 60_000, now - 100);
+  assert.equal(await refusal(sender, coins(40_000)), null);
+  assert.equal(await refusal(sender, coins(40_001)), "LIMIT_EXCEEDED");
+  // A new day.
+  set({ percent: 10 }, 60_000, now - 86_401);
+  assert.equal(await refusal(sender, coins(90_000)), null);
+  // A fixed limit is about QUACO. Tokens then use 10%.
+  set({ amount: 500 });
+  assert.equal(await refusal(sender, coins(501)), "LIMIT_EXCEEDED");
+  assert.equal(await refusal(sender, send(100)), null);
+  assert.equal(await refusal(sender, send(101)), "LIMIT_EXCEEDED");
+  set({ percent: 100 });
+  assert.equal(await refusal(sender, coins(900_000)), null);
+  // An operation that waits for an earlier one is left to the nodes.
+  await net().prepare(sender, coins(2_000_000), { sequence: 8 });
+  Object.assign(accounts, before);
+});
+
+test("after a key change the account keeps its address", async () => {
+  reset(final);
+  const changed = new sdk.Wallet(new Uint8Array(32).fill(9), sender.address);
+  assert.equal(changed.address, sender.address);
+  assert.notDeepEqual(changed.publicKey, sender.publicKey);
+  const { body, publicKey } = sdk.decodeSigned((await net().prepare(changed, pay(known.address))).bytes);
+  assert.equal(body.sender, sender.address);
+  assert.equal(publicKey, null);
+  // The Quaco wallet does not accept a key that belongs to another address.
+  assert.equal(changed.agentCode(), `quaco-agent:${sender.address}`);
+  assert.match(sender.agentCode(), /\?key=/);
+  assert.throws(() => new sdk.Wallet(new Uint8Array(32), "tquaco1wrong"));
+});
+
 test("send repeats the same bytes after a lost connection and waits for the block", async () => {
   reset({ status: "pending", time: 1 }, 503, { status: "sent", time: 1 }, final);
   lose = 1;
