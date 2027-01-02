@@ -1,6 +1,6 @@
 import { randomBytes } from "@noble/hashes/utils.js";
 import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
-import { addressOf } from "./address.ts";
+import { addressOf, decodeAddress } from "./address.ts";
 import { concat, fromHex, toHex } from "./codec.ts";
 import { toBase64 } from "./http402.ts";
 import {
@@ -16,17 +16,23 @@ import {
 /** An ML-DSA-65 key pair. The 32-byte seed is the secret: keep it out of logs and web pages. */
 export class Wallet {
   readonly publicKey: Uint8Array;
+  /** The account that this key signs for. */
   readonly address: string;
   readonly #secret: Uint8Array;
   readonly #seed: Uint8Array;
 
-  constructor(seed: Uint8Array | string) {
+  /**
+   * An account keeps its address when its key is changed or recovered. After that the address does not follow from the
+   * key, so pass it as `address`. Without it the wallet stands for the account that was made from this key.
+   */
+  constructor(seed: Uint8Array | string, address?: string) {
     this.#seed = typeof seed === "string" ? fromHex(seed.trim(), 32) : Uint8Array.from(seed);
     if (this.#seed.length !== 32) throw new RangeError("a seed has 32 bytes");
     const keys = ml_dsa65.keygen(this.#seed);
     this.publicKey = keys.publicKey;
     this.#secret = keys.secretKey;
-    this.address = addressOf(keys.publicKey);
+    if (address !== undefined) decodeAddress(address);
+    this.address = address ?? addressOf(keys.publicKey);
   }
 
   static random(): Wallet {
@@ -40,6 +46,8 @@ export class Wallet {
 
   /** What an agent shows to its owner. The Quaco wallet reads it and grants a mandate to this key. Not a secret. */
   agentCode(): string {
+    // After a key change the key no longer proves the address, and the network knows it already.
+    if (addressOf(this.publicKey) !== this.address) return `quaco-agent:${this.address}`;
     const key = toBase64(this.publicKey).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
     return `quaco-agent:${this.address}?key=${key}`;
   }

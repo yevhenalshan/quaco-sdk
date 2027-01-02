@@ -1,4 +1,4 @@
-import { toU64 } from "./codec.ts";
+import { type Amount, toU64 } from "./codec.ts";
 import {
   type Account,
   type Asset,
@@ -45,6 +45,18 @@ export type SendState = {
 const ACCEPTED = ["pay", "transfer_asset", "grant_mandate", "revoke_mandate", "agent_pay"];
 /** Deposit for a mandate, returned when it ends. The gateway does not tell it. */
 const MANDATE_DEPOSIT = 50_000n;
+const DAY = 86_400;
+/** Under a fixed limit in QUACO tokens use this share, in percent. */
+const TOKEN_LIMIT = { percent: 10 };
+const sumOf = (op: { outputs: { amount: Amount }[] }) => op.outputs.reduce((n, x) => n + toU64(x.amount), 0n);
+
+/** Whether the daily limit of the account lets `amount` go without the recovery key. The same rule as in the nodes. */
+function allowed(limit: any, window: any, balance: bigint, amount: bigint, now: number): boolean {
+  if (limit.percent === 100) return true;
+  const fresh = !window?.start || now >= window.start + DAY;
+  const most = limit.percent === undefined ? BigInt(limit.amount) : ((fresh ? balance : BigInt(window.base)) * BigInt(limit.percent)) / 100n;
+  return amount + (fresh ? 0n : BigInt(window.spent)) <= most;
+}
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const deposited = (deposit: any) => (deposit ? { payer: deposit.payer, amount: BigInt(deposit.amount) } : null);
 
@@ -199,21 +211,44 @@ export class Testnet implements Network {
     return sum;
   }
 
+  /**
+   * Refuses what the nodes would keep without an answer until it expires: too little QUACO, or more than the daily limit
+   * of an account with a recovery key. For tokens it also saves the fee of an operation that cannot succeed.
+   */
+  #affordable(account: any, body: Body, withKey: boolean, deposit: bigint): void {
+    const now = Math.floor(Date.now() / 1000), { op } = body, balance = BigInt(account.balance) - feeOf(body, withKey), recovery = account.security?.recovery;
+    const paid = op.type === "pay" ? sumOf(op) : 0n;
+    if (balance < paid + deposit) throw new QuacoError("INSUFFICIENT_FUNDS");
+    // The deposit of a mandate stays with the owner, so it does not count as spent.
+    const spent = paid + deposit - (op.type === "grant_mandate" ? MANDATE_DEPOSIT : 0n), limit = recovery?.limit;
+    const window = recovery && { start: recovery.window_start, base: recovery.window_base, spent: recovery.spent };
+    if (limit && spent > 0n && !allowed(limit, window, balance, spent, now)) throw new QuacoError("LIMIT_EXCEEDED");
+    // The gateway lists only the first tokens of an account. About the others the nodes decide.
+    const held = op.type === "transfer_asset" && account.tokens?.find((t: any) => t.asset === op.asset);
+    if (op.type !== "transfer_asset" || !held) return;
+    const units = BigInt(held.amount), share = limit?.percent === undefined ? TOKEN_LIMIT : limit;
+    if (units < sumOf(op)) throw new QuacoError("INSUFFICIENT_FUNDS");
+    if (limit && !allowed(share, held.window, units, sumOf(op), now)) throw new QuacoError("LIMIT_EXCEEDED");
+  }
+
   /** Builds an unsigned operation. Its fee and deposit are the most that the payer agrees to. */
   async build(sender: Wallet, op: Operation, o: BuildOptions = {}): Promise<{ body: Body; withKey: boolean }> {
     if (!ACCEPTED.includes(op.type)) throw new Error(`the gateway accepts only ${ACCEPTED.join(", ")}`);
     if (o.sponsor || isApproved(op)) throw new Error("the gateway does not accept a second signature");
     if (!this.#checked) await this.status();
-    const account = await this.account(sender.address);
-    if (!account.exists) throw new QuacoError("NO_ACCOUNT");
-    const sequence = toU64(o.sequence ?? account.sequence);
-    const withKey = !account.hasKey && sequence === account.sequence;
+    const account = await this.#account(sender.address);
+    if (!account) throw new QuacoError("NO_ACCOUNT");
+    const next = BigInt(account.sequence), sequence = toU64(o.sequence ?? next);
+    const withKey = !account.has_key && sequence === next;
     const deposit = o.maxDeposit === undefined ? await this.#deposit(sender, op) : toU64(o.maxDeposit);
     const validUntil = Math.floor(Date.now() / 1000) + (o.ttl ?? 120);
     const body: Body = { sender: sender.address, sequence, maxFee: 1n << 40n, validUntil, op };
     // A payment has one limit for the fee and the deposit, the other operations have two.
     if (op.type !== "pay") body.maxDeposit = deposit;
     body.maxFee = o.maxFee ?? feeOf(body, withKey) + (op.type === "pay" ? deposit : 0n);
+    // An agent spends the owner's money, and an operation that waits for an earlier one meets another balance.
+    // A limit for the deposit that the caller has set may be higher than the deposit itself.
+    if (op.type !== "agent_pay" && sequence === next) this.#affordable(account, body, withKey, o.maxDeposit === undefined ? deposit : 0n);
     return { body, withKey };
   }
 
